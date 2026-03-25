@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management Dashboard</title>
+    
+    <!-- Bootstrap 5 & FontAwesome Icons -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+
+    <style>
+        /* --- FLEXIBLE SETTINGS: Change these to update the whole site --- */
+        :root {
+            --primary-green: #2d8a4e;    /* The Header Green */
+            --bg-light: #f4f7f6;         /* Background Grey */
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body { 
+            background-color: var(--bg-light); 
+            font-family: var(--font-main); 
+        }
+
+        /* Header Navigation */
+        .custom-navbar {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Sidebar Styling */
+        .navigation-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        .nav-header { background-color: #f8f9fa; font-weight: bold; border-bottom: 1px solid #eee; }
+        .list-group-item { border: none; padding: 15px; color: #666; transition: 0.3s; cursor: pointer; }
+        .list-group-item:hover { background-color: #f0f0f0; }
+        .active-link { color: #0d6efd !important; font-weight: 500; }
+
+        /* Table Area Styling */
+        .data-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            padding: 0;
+            overflow: hidden;
+        }
+        .table-header { padding: 20px; border-bottom: 1px solid #f0f0f0; }
+        .table thead th { 
+            background-color: #ffffff; 
+            color: #333; 
+            font-weight: 600; 
+            text-align: center;
+            border-bottom: 2px solid #f4f4f4;
+        }
+        .table td { text-align: center; vertical-align: middle; padding: 12px; border-bottom: 1px solid #f9f9f9; }
+
+        /* Specific UI Elements from Image */
+        .btn-list-black { background-color: #212529; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 0.85rem; }
+        .status-pending { color: #ffc107; font-size: 1.1rem; }
+        .status-done { color: #198754; font-weight: bold; font-size: 1.1rem; }
+        .action-btn { width: 32px; height: 32px; padding: 0; line-height: 32px; border-radius: 4px; border: none; color: white; }
+        .btn-edit { background-color: #0dcaf0; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+    <!-- Flexible Header -->
+    <header class="custom-navbar mb-4">
+        <div class="h5 mb-0 fw-bold">Event Management System</div>
+        <div style="font-size: 0.9rem; opacity: 0.9; cursor: pointer;">Logout</div>
+    </header>
+
+    <div class="container-fluid px-4">
+        <div class="row">
+            
+            <!-- Flexible Sidebar -->
+            <div class="col-lg-3 col-md-4 mb-4">
+                <div class="card navigation-card">
+                    <div class="card-header nav-header">Navigation</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Members</span>
+                            <span class="badge bg-primary rounded-pill">2</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center active-link">
+                            <span>Event</span>
+                            <span class="badge bg-primary rounded-pill">4</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Flexible Main Table -->
+            <div class="col-lg-9 col-md-8">
+                <div class="data-container">
+                    <div class="table-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">All Events</h5>
+                        <button class="btn btn-primary btn-sm px-4 shadow-sm" onclick="alert('Add Data Clicked')">Add Data</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="text-start">Name</th>
+                                    <th>Place</th>
+                                    <th>Date</th>
+                                    <th>Departments</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td>4</td>
+                                    <td class="text-start">Event 10</td>
+                                    <td>ASF</td>
+                                    <td>15-01-2021</td>
+                                    <td><button class="btn-list-black"><i class="fa-solid fa-list me-1"></i> List</button></td>
+                                    <td><i class="fa-solid fa-gear status-pending"></i></td>
+                                    <td>
+                                        <button class="action-btn btn-edit me-1"><i class="fa-solid fa-pencil"></i></button>
+                                        <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td>3</td>
+                                    <td class="text-start">Event 3</td>
+                                    <td>REM</td>
+                                    <td>20-01-2021</td>
+                                    <td><button class="btn-list-black"><i class="fa-solid fa-list me-1"></i> List</button></td>
+                                    <td><i class="fa-solid fa-gear status-pending"></i></td>
+                                    <td>
+                                        <button class="action-btn btn-edit me-1"><i class="fa-solid fa-pencil"></i></button>
+                                        <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td>2</td>
+                                    <td class="text-start">Event 2</td>
+                                    <td>RVM</td>
+                                    <td>15-02-2021</td>
+                                    <td><button class="btn-list-black"><i class="fa-solid fa-list me-1"></i> List</button></td>
+                                    <td><span class="status-done">✓</span></td>
+                                    <td>
+                                        <button class="action-btn btn-edit me-1"><i class="fa-solid fa-pencil"></i></button>
+                                        <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td>1</td>
+                                    <td class="text-start">Event 1</td>
+                                    <td>Some Place</td>
+                                    <td>09-01-2021</td>
+                                    <td><button class="btn-list-black"><i class="fa-solid fa-list me-1"></i> List</button></td>
+                                    <td><span class="status-done">✓</span></td>
+                                    <td>
+                                        <button class="action-btn btn-edit me-1"><i class="fa-solid fa-pencil"></i></button>
+                                        <button class="action-btn btn-delete"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>

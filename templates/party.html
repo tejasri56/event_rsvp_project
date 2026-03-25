@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party RSVP</title>
+    <style>
+        body {
+            background-color: #fdf5e6; /* Soft cream background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff9f0;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: left;
+            color: #333;
+        }
+
+        h1 { margin-bottom: 5px; text-align: center; }
+        p.subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; }
+
+        .name-row { display: flex; gap: 15px; }
+        .name-row div { flex: 1; }
+
+        input, input[type="email"], input[type="tel"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ede2d5;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .hint { font-size: 12px; color: #888; margin-top: 4px; }
+
+        .radio-group { display: flex; gap: 40px; margin-top: 10px; }
+        .radio-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 30px auto 0;
+            background-color: #0a1945; /* Dark blue button */
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover { background-color: #1a2b5e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Party RSVP</h1>
+    <p class="subtitle">Your Presence Is the Life of the Party</p>
+
+    <form>
+        <!-- Name Fields -->
+        <div class="form-group">
+            <label>Name</label>
+            <div class="name-row">
+                <div>
+                    <input type="text" id="first-name" required>
+                    <div class="hint">First Name</div>
+                </div>
+                <div>
+                    <input type="text" id="last-name" required>
+                    <div class="hint">Last Name</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="(000) 000-0000">
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="example@example.com">
+            <div class="hint">example@example.com</div>
+        </div>
+
+        <!-- Attendance Radio -->
+        <div class="form-group">
+            <label>Will you be attending to the party?</label>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="attending" value="yes"> Yes</label>
+                <label class="radio-item"><input type="radio" name="attending" value="no"> No</label>
+            </div>
+        </div>
+
+        <!-- Plus One Number -->
+        <div class="form-group">
+            <label for="guests">How many people are you bringing with you?</label>
+            <input type="number" id="guests" placeholder="ex: 23">
+            <div class="hint">Type 0 if you are attending alone</div>
+        </div>
+    
+        <button type="button" class="submit-btn" onclick="goPage()">Submit</button>
+
+<script>
+function goPage() {
+    window.location.href = "success.html";
+}
+</script>
+        </form>
+    </form>
+</div>
+
+</body>
+</html>

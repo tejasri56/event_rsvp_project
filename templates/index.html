@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Event Management</title>
+    <style>
+        /* Basic Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com'); /* Background image */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .welcome-container {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5); /* Semi-transparent box */
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ff4757;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e84118;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="welcome-container">
+        <h1>Welcome to Event Management and RSVP System</h1>
+        <p style="margin-bottom: 30px;">Manage your events, guests, and RSVPs seamlessly in one place.</p>
+        
+        <!-- Link these to your login/registration pages -->
+        <a href="add_event.html" class="btn">Get Started</a>
+
+        <div class="buttons">
+
+            <a href="email_reminder.html" class="btn">Email Reminders</a>
+            
+            <a href="qr_scan.html" class="btn">QR Check-In</a>
+            
+            </div>
+
+    </div>
+
+
+</body>
+
+
+</html>
